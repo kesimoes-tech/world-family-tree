@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101d2d"><meta name="description" content="Explore sua história familiar, conexões e migrações.">
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="styles.css">
+<title>Atlas Familiar — World Family Tree</title>
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar">
+  <a class="brand" href="#"><span class="brand-mark">✳</span><span><b>ATLAS</b><small>FAMILY WORLD</small></span></a>
+  <div class="workspace-label">ESPAÇO PESSOAL</div>
+  <button class="nav-item active" data-view="explore"><span>⌖</span> Explorar mapa</button>
+  <button class="nav-item" data-view="tree"><span>⌘</span> Minha árvore</button>
+  <button class="nav-item" data-view="journeys"><span>↗</span> Migrações</button>
+  <div class="sidebar-bottom">
+    <div class="privacy-card"><span class="privacy-icon">◈</span><div><b>Seus dados, seu controle</b><p>Esta versão salva os dados neste navegador. Nada é publicado no mapa público.</p></div></div>
+    <button class="nav-item" id="importBtn"><span>⇧</span> Importar ficha familiar</button>
+    <button class="nav-item" id="exportBtn"><span>⇩</span> Exportar meus dados</button>
+    <input id="fileInput" type="file" accept=".json,application/json" hidden>
+    <div class="version">WORLD FAMILY TREE <span>•</span> V0.1</div>
+  </div>
+</aside>
+<main class="main">
+  <header class="topbar">
+    <div><div class="eyebrow">SEU PASSADO. SUAS CONEXÕES.</div><h1 id="pageTitle">Explorar o mapa</h1></div>
+    <div class="top-actions"><label class="search"><span>⌕</span><input id="searchInput" placeholder="Buscar pessoa, cidade ou país…"></label><button class="primary-btn" id="addBtn">＋ Adicionar pessoa</button><div class="avatar">C</div></div>
+  </header>
+  <section class="content" id="exploreView">
+    <div class="map-wrap">
+      <div class="map-caption"><span class="live-dot"></span> MAPA DE CONEXÕES <span class="caption-divider">/</span><span id="peopleCount">0 pessoas mapeadas</span></div>
+      <div class="map-tools"><button id="zoomIn" aria-label="Aumentar zoom">＋</button><button id="zoomOut" aria-label="Diminuir zoom">−</button><button id="resetMap" aria-label="Centralizar mapa">⌖</button></div>
+      <div class="map-viewport" id="mapViewport">
+        <div class="world" id="world">
+          <svg class="world-art" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <defs><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#7b9caa" opacity=".22"/></pattern></defs>
+            <rect width="1200" height="620" fill="url(#dots)"/>
+            <g fill="#a8bdc2" opacity=".34" stroke="#c6d5d5" stroke-width="1.2">
+            <path d="M90 112l42-38 82-17 61 27 39 5 22 36-19 32-40 4-16 34-34 18-16 52-30 21-18-33-38-16-20-49-34-18-21-42z"/>
+            <path d="M275 285l44 11 28 38-10 49-25 45-6 60-26 62-25-34-4-56-22-41 5-65z"/>
+            <path d="M475 111l47-22 55 11 30-21 61 12 35-15 59 22 24 31-24 20-41-8-30 27-51-2-18 30-45-9-32 16-33-29-39-6-18-29z"/>
+            <path d="M540 222l42-14 47 22 17 43-12 65-27 49-17 64-29 33-23-35-5-60-27-46 8-59z"/>
+            <path d="M704 130l69-27 95 15 55 39 88 7 44 47-30 37-63-12-31 24-59-19-39 21-52-27-40-1-32-40-37-20z"/>
+            <path d="M900 350l50-25 57 22 30 51-24 37-51-2-38-29z"/>
+            <path d="M1090 490l22-11 23 17-13 25-26-7z"/>
+            </g>
+            <g stroke="#8faeb8" opacity=".25" fill="none"><path d="M0 310H1200M600 0V620"/><ellipse cx="600" cy="310" rx="480" ry="250"/><ellipse cx="600" cy="310" rx="240" ry="250"/></g>
+          </svg>
+          <svg class="connections" id="connections" viewBox="0 0 1200 620" preserveAspectRatio="none"></svg>
+          <div id="markers"></div>
+        </div>
+      </div>
+      <div class="map-footer"><span>◎ <span id="mapHint">Adicione pessoas para revelar novas conexões.</span></span><span class="map-scale">● <i>Localização aproximada</i></span></div>
+    </div>
+    <aside class="inspector">
+      <div class="panel-head"><div><div class="eyebrow">VISÃO GERAL</div><h2>Seu universo familiar</h2></div><span class="panel-glyph">✧</span></div>
+      <div class="stat-grid"><div class="stat"><strong id="statPeople">0</strong><span>Pessoas</span></div><div class="stat"><strong id="statPlaces">0</strong><span>Lugares</span></div><div class="stat"><strong id="statGenerations">0</strong><span>Gerações</span></div></div>
+      <div class="section-title">PESSOAS EM DESTAQUE <button id="viewAll">VER TODAS ↗</button></div>
+      <div id="featuredList" class="people-list"><div class="empty-state">Sua história começa aqui.<br><small>Adicione ou importe sua família.</small></div></div>
+      <div class="insight-card"><div class="insight-icon">✧</div><div><b>Uma história em construção</b><p>Registre nomes, parentescos, lugares e mudanças de cidade. Cada conexão pode ter sua própria fonte.</p></div></div>
+    </aside>
+  </section>
+  <section class="secondary-view hidden" id="treeView"><div class="section-hero"><div class="eyebrow">LINHAGEM & PARENTESCO</div><h2>Árvore genealógica</h2><p>Veja como as gerações se conectam, dos parentes próximos aos antepassados mais distantes.</p></div><div id="treeCanvas" class="tree-canvas"></div></section>
+  <section class="secondary-view hidden" id="journeysView"><div class="section-hero"><div class="eyebrow">ORIGENS & DESLOCAMENTOS</div><h2>Rotas da família</h2><p>Registre de onde cada pessoa veio, para onde foi e em que época aconteceu a mudança.</p></div><div id="journeyList" class="journey-list"></div></section>
+</main>
+</div>
+<div class="modal-backdrop hidden" id="personModal">
+ <form class="modal" id="personForm">
+  <div class="modal-top"><div><div class="eyebrow">AMPLIE SUA HISTÓRIA</div><h2 id="modalTitle">Adicionar pessoa</h2></div><button type="button" class="close-btn" id="closeModal">×</button></div>
+  <label>Nome completo<input name="name" required placeholder="Nome e sobrenomes"></label>
+  <div class="form-row"><label>Nascimento<input name="birthDate" type="date"></label><label>Falecimento (se aplicável)<input name="deathDate" type="date"></label></div>
+  <label>Local de nascimento<input name="birthPlace" placeholder="Cidade, estado, país"></label>
+  <div class="form-row"><label>Relação com Carlos<select name="relation"><option value="self">Eu</option><option value="father">Pai</option><option value="mother">Mãe</option><option value="grandfather">Avô</option><option value="grandmother">Avó</option><option value="great-grandparent">Bisavô / bisavó</option><option value="uncle-aunt">Tio / tia</option><option value="sibling">Irmão / irmã</option><option value="cousin">Primo / prima</option><option value="spouse">Cônjuge</option><option value="child">Filho / filha</option><option value="other">Outro parentesco</option></select></label><label>Conectado a<select name="relatedTo" id="relatedTo"><option value="">Não definido</option></select></label></div>
+  <label>Histórico de mudança<input name="migration" placeholder="Ex.: Itália → Brasil, em 1980"></label>
+  <label>Notas e fonte da informação<textarea name="notes" rows="3" placeholder="Como você sabe disso? Documento, relato familiar, registro…"></textarea></label>
+  <div class="form-actions"><button type="button" class="ghost-btn" id="cancelModal">Cancelar</button><button class="primary-btn" type="submit">Salvar pessoa</button></div>
+ </form>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
