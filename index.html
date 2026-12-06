@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101d2d"><meta name="description" content="Explore sua história familiar, conexões e migrações.">
-<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="enhancements.css">
 <title>Atlas Familiar — World Family Tree</title>
 </head>
 <body>
@@ -19,7 +19,7 @@
     <button class="nav-item" id="importBtn"><span>⇧</span> Importar ficha familiar</button>
     <button class="nav-item" id="exportBtn"><span>⇩</span> Exportar meus dados</button>
     <input id="fileInput" type="file" accept=".json,application/json" hidden>
-    <div class="version">WORLD FAMILY TREE <span>•</span> V0.1</div>
+    <div class="version">WORLD FAMILY TREE <span>•</span> V0.2</div>
   </div>
 </aside>
 <main class="main">
@@ -58,6 +58,7 @@
       <div class="stat-grid"><div class="stat"><strong id="statPeople">0</strong><span>Pessoas</span></div><div class="stat"><strong id="statPlaces">0</strong><span>Lugares</span></div><div class="stat"><strong id="statGenerations">0</strong><span>Gerações</span></div></div>
       <div class="section-title">PESSOAS EM DESTAQUE <button id="viewAll">VER TODAS ↗</button></div>
       <div id="featuredList" class="people-list"><div class="empty-state">Sua história começa aqui.<br><small>Adicione ou importe sua família.</small></div></div>
+      <div id="personDetails" class="person-details hidden"></div>
       <div class="insight-card"><div class="insight-icon">✧</div><div><b>Uma história em construção</b><p>Registre nomes, parentescos, lugares e mudanças de cidade. Cada conexão pode ter sua própria fonte.</p></div></div>
     </aside>
   </section>
@@ -71,9 +72,11 @@
   <label>Nome completo<input name="name" required placeholder="Nome e sobrenomes"></label>
   <div class="form-row"><label>Nascimento<input name="birthDate" type="date"></label><label>Falecimento (se aplicável)<input name="deathDate" type="date"></label></div>
   <label>Local de nascimento<input name="birthPlace" placeholder="Cidade, estado, país"></label>
-  <div class="form-row"><label>Relação com Carlos<select name="relation"><option value="self">Eu</option><option value="father">Pai</option><option value="mother">Mãe</option><option value="grandfather">Avô</option><option value="grandmother">Avó</option><option value="great-grandparent">Bisavô / bisavó</option><option value="uncle-aunt">Tio / tia</option><option value="sibling">Irmão / irmã</option><option value="cousin">Primo / prima</option><option value="spouse">Cônjuge</option><option value="child">Filho / filha</option><option value="other">Outro parentesco</option></select></label><label>Conectado a<select name="relatedTo" id="relatedTo"><option value="">Não definido</option></select></label></div>
+  <div class="form-row"><label>Parentesco com a pessoa de referência<select name="relation"><option value="self">Eu</option><option value="father">Pai</option><option value="mother">Mãe</option><option value="grandfather">Avô</option><option value="grandmother">Avó</option><option value="great-grandparent">Bisavô / bisavó</option><option value="uncle-aunt">Tio / tia</option><option value="sibling">Irmão / irmã</option><option value="cousin">Primo / prima</option><option value="spouse">Cônjuge</option><option value="child">Filho / filha</option><option value="other">Outro parentesco</option></select></label><label>Conectado a<select name="relatedTo" id="relatedTo"><option value="">Não definido</option></select></label></div>
   <label>Histórico de mudança<input name="migration" placeholder="Ex.: Itália → Brasil, em 1980"></label>
-  <label>Notas e fonte da informação<textarea name="notes" rows="3" placeholder="Como você sabe disso? Documento, relato familiar, registro…"></textarea></label>
+  <label>Notas<textarea name="notes" rows="2" placeholder="Detalhes conhecidos, dúvidas ou contexto familiar…"></textarea></label>
+  <label>Fonte / referência<input name="source" placeholder="Ex.: certidão, entrevista com familiar, livro…"></label>
+  <label>Grau de confirmação<select name="confidence"><option value="reported">Relato familiar</option><option value="documented">Documento consultado</option><option value="verified">Confirmado por mais de uma fonte</option><option value="hypothesis">Hipótese a investigar</option></select></label>
   <div class="form-actions"><button type="button" class="ghost-btn" id="cancelModal">Cancelar</button><button class="primary-btn" type="submit">Salvar pessoa</button></div>
  </form>
 </div>
