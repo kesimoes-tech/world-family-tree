@@ -20,6 +20,13 @@ World Family Tree — primeira aplicação de genealogia com mapa de conexões e
 ## Executar
 Abra `index.html` no navegador ou acesse a publicação no GitHub Pages.
 
+## Base de contas e colaboração (preparada)
+- Tela de cadastro e login por e-mail, condicionada à configuração do Supabase.
+- Esquema SQL com famílias, membros, papéis, convites e auditoria, protegido por RLS.
+- Instruções em `SUPABASE-SETUP.md`; esquema em `supabase-schema.sql`.
+- A árvore ainda funciona localmente: sincronização e convites por e-mail não estão ativos até concluir a configuração e os testes.
+- `supabase-config.js` deve receber somente a Project URL e a Publishable key. Nunca publique Secret/service_role.
+
 ## Próximas etapas
 1. Criar banco privado e autenticação.
 2. Permitir convites para familiares contribuírem com permissões.
